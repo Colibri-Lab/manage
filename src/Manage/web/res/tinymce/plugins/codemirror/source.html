@@ -118,6 +118,16 @@ function inArray(key, arr)
     	document.documentElement.className += CMsettings.config.theme.replace(/(^|\s)\s*/g, " cm-s-");
     }
 
+	// Copy the Colibri code editor theme variables (--code-*) from the parent document,
+	// so the editor in this iframe follows the light/dark mode of the interface.
+	var parentStyle = parent.getComputedStyle(parent.document.body);
+	for (i = 0; i < parentStyle.length; i++) {
+		if (parentStyle[i].indexOf('--code-') === 0) {
+			document.documentElement.style.setProperty(parentStyle[i], parentStyle.getPropertyValue(parentStyle[i]));
+		}
+	}
+	document.documentElement.style.colorScheme = parent.document.body.classList.contains('prefer-dark') ? 'dark' : 'light';
+
 	window.onload = start;
 }());
 
