@@ -1,0 +1,26 @@
+manage-themechangebutton-dark:
+  ru: Тёмная тема
+  en: Dark theme
+  it: Tema scuro
+  hy: Մուգ թեմա
+  es: Tema oscuro
+  kk: Қараңғы тақырып
+  uz: Qorong‘i mavzu
+  cz: Tmavý motiv
+  de: Dunkles Design
+  tr: Koyu tema
+  zh: 深色主题
+  fa: پوستهٔ تیره
+manage-themechangebutton-light:
+  ru: Светлая тема
+  en: Light theme
+  it: Tema chiaro
+  hy: Բաց թեմա
+  es: Tema claro
+  kk: Ашық тақырып
+  uz: Yorug‘ mavzu
+  cz: Světlý motiv
+  de: Helles Design
+  tr: Açık tema
+  zh: 浅色主题
+  fa: پوستهٔ روشن
