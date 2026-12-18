@@ -36,7 +36,39 @@ App.Modules.Manage.UI.TinyMCETextArea = class extends Colibri.UI.Forms.TextArea 
         }
 
         this.AddHandler('Changed', this.__thisChanged);
+        App.AddHandler('ThemeChanged', this.__appThemeChanged, false, this);
 
+    }
+
+    /**
+     * Recreates the visual editor so it uses the skin of the new interface theme.
+     * @ignore
+     * @private
+     * @param {Colibri.Events.Event} event event object
+     * @param {*} args event arguments
+     */
+    __appThemeChanged(event, args) {
+        const editor = tinymce.get(this._controlElementId);
+        if (this._fieldData?.params?.visual != true || !this._visualCreated || !editor) {
+            return;
+        }
+
+        const value = this._getValue();
+        editor.remove();
+        if (this._observer) {
+            this._observer.disconnect();
+        }
+        this._visualCreated = false;
+        this._visualInitialization = null;
+        this.__initVisual().then(() => {
+            const newEditor = tinymce.get(this._controlElementId);
+            newEditor.setContent(value ?? '', { format: 'raw' });
+            if (this.readonly || !this.enabled) {
+                newEditor.mode.set('readonly');
+            }
+        }).catch(e => {
+
+        });
     }
 
     /**
@@ -379,7 +411,8 @@ App.Modules.Manage.UI.TinyMCETextArea = class extends Colibri.UI.Forms.TextArea 
                 tinymce.init({
                     selector: '#' + this._controlElementId,
                     license_key: 'gpl',
-                    // skin: 'nulla',
+                    skin: App.theme === 'dark' ? 'oxide-dark' : 'oxide',
+                    content_css: App.theme === 'dark' ? 'dark' : 'default',
                     schema: 'html5',
                     element_format: 'xhtml',
                     relative_urls: false,
@@ -398,8 +431,10 @@ App.Modules.Manage.UI.TinyMCETextArea = class extends Colibri.UI.Forms.TextArea 
                         path: '/res/codemirror', // Path to CodeMirror distribution
                         config: { // CodeMirror config object
                             mode: 'application/x-httpd-php',
+                            theme: 'colibri',
                             lineNumbers: true
                         },
+                        cssFiles: ['theme/colibri.css'],
                         width: 800, // Default value is 800
                         height: 600, // Default value is 550
                         saveCursorPosition: true, // Insert caret marker
@@ -415,8 +450,10 @@ App.Modules.Manage.UI.TinyMCETextArea = class extends Colibri.UI.Forms.TextArea 
                         path: '/res/codemirror', // Path to CodeMirror distribution
                         config: { // CodeMirror config object
                             mode: 'application/x-httpd-php',
+                            theme: 'colibri',
                             lineNumbers: true
                         },
+                        cssFiles: ['theme/colibri.css'],
                         width: 800, // Default value is 800
                         height: 600, // Default value is 550
                         saveCursorPosition: true, // Insert caret marker
@@ -525,6 +562,7 @@ App.Modules.Manage.UI.TinyMCETextArea = class extends Colibri.UI.Forms.TextArea 
 
                     let defaultPros = {
                         mode: Colibri.Common.MimeType.ext2mode(this._fieldData?.params?.code),
+                        theme: 'colibri',
                         indentOnInit: true,
                         lineNumbers: true,
                         lineWrapping: true,
@@ -944,6 +982,7 @@ App.Modules.Manage.UI.TinyMCETextArea = class extends Colibri.UI.Forms.TextArea 
         if (this._observer) {
             this._observer.disconnect();
         }
+        App.RemoveHandler('ThemeChanged', this.__appThemeChanged, this);
         super.Dispose();
     }
 
