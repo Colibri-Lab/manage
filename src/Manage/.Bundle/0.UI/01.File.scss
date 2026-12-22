@@ -10,7 +10,7 @@
                 height: 66px;
                 flex: 1 1 120px;
                 margin-right: 20px;
-                border: 1px solid #c0c0c0;
+                border: var(--border-width) solid var(--color-border);
                 border-radius: 3px; 
                 svg {
                     padding: 10px;
@@ -26,7 +26,7 @@
                     padding-top: 10px;
 
                     .app-component-icon {
-                        border: 1px solid #c0c0c0;
+                        border: var(--border-width) solid var(--color-border);
                         border-radius: 3px; 
                         width: 24px;
                         height: 24px;
@@ -38,13 +38,13 @@
                         align-items: center;
                         justify-content: center;
                         &:hover {
-                            background: #f2f2f2;
+                            background: var(--color-surface-hover);
                         }
                         svg {
                             width: 20px;
                             height: 20px;
                             path {
-                                fill: #000000;
+                                fill: currentColor;
                             }
                         }
                     }

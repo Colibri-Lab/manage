@@ -1,0 +1,29 @@
+/*
+ * Colibri CodeMirror theme.
+ * All colors come from the Colibri.UI theme variables (--code-*), so the editor follows
+ * the light/dark mode of the interface. Inside an iframe the variables are copied from the parent document.
+ */
+.cm-s-colibri.CodeMirror { background: var(--code-bg, #ffffff); color: var(--code-text, #1e293b); }
+.cm-s-colibri .CodeMirror-gutters { background: var(--code-gutter-bg, #f9fafb); border-right: 1px solid var(--code-gutter-border, #eef0f3); }
+.cm-s-colibri .CodeMirror-linenumber { color: var(--code-gutter-text, #94a3b8); }
+.cm-s-colibri .CodeMirror-guttermarker, .cm-s-colibri .CodeMirror-guttermarker-subtle, .cm-s-colibri .CodeMirror-foldgutter { color: var(--code-gutter-text, #94a3b8); }
+.cm-s-colibri .CodeMirror-cursor { border-left-color: var(--code-cursor, #1e293b); }
+.cm-s-colibri div.CodeMirror-selected, .cm-s-colibri.CodeMirror-focused div.CodeMirror-selected { background: var(--code-selection, #dbeafe); }
+.cm-s-colibri .CodeMirror-line::selection, .cm-s-colibri .CodeMirror-line > span::selection, .cm-s-colibri .CodeMirror-line > span > span::selection { background: var(--code-selection, #dbeafe); }
+.cm-s-colibri .CodeMirror-activeline-background { background: var(--code-active-line, rgba(79, 70, 229, 0.06)) !important; }
+.cm-s-colibri .CodeMirror-matchingbracket { background: var(--code-matching-bracket, rgba(22, 163, 74, 0.18)); color: inherit !important; text-decoration: none; }
+.cm-s-colibri .cm-keyword { color: var(--code-keyword, #7c3aed); }
+.cm-s-colibri .cm-atom, .cm-s-colibri .cm-builtin { color: var(--code-atom, #0369a1); }
+.cm-s-colibri .cm-number { color: var(--code-number, #c2410c); }
+.cm-s-colibri .cm-string, .cm-s-colibri .cm-string-2 { color: var(--code-string, #15803d); }
+.cm-s-colibri .cm-comment { color: var(--code-comment, #94a3b8); font-style: italic; }
+.cm-s-colibri .cm-variable { color: var(--code-variable, #1e293b); }
+.cm-s-colibri .cm-variable-2, .cm-s-colibri .cm-variable-3, .cm-s-colibri .cm-type { color: var(--code-variable-2, #0e7490); }
+.cm-s-colibri .cm-def { color: var(--code-def, #1d4ed8); }
+.cm-s-colibri .cm-property, .cm-s-colibri .cm-qualifier { color: var(--code-property, #0f766e); }
+.cm-s-colibri .cm-operator { color: var(--code-operator, #64748b); }
+.cm-s-colibri .cm-tag, .cm-s-colibri .cm-bracket { color: var(--code-tag, #be123c); }
+.cm-s-colibri .cm-attribute { color: var(--code-attribute, #b45309); }
+.cm-s-colibri .cm-meta, .cm-s-colibri .cm-header { color: var(--code-meta, #64748b); }
+.cm-s-colibri .cm-error { color: var(--code-error, #dc2626); }
+html.cm-s-colibri, html.cm-s-colibri body { background: var(--code-bg, #ffffff); }

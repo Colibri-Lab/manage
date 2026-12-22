@@ -21,15 +21,6 @@
                 padding: 0px 20px;
                 margin-top: 10px;
                 height: 30px;
-                [data-object-name="icon"] {
-                    svg {
-                        path {
-                            fill: white;
-                            stroke: transparent;
-                        }
-                    }
-                    
-                }
             }
         }
         .app-component-split-left {
@@ -39,9 +30,9 @@
             padding-left: 20px;
         }
         .app-component-split-handler {
-            flex: 0 0 7px;
-            width: 7px;
-            background: #f1f1f1;
+            flex: 0 0 var(--split-handle-size);
+            width: var(--split-handle-size);
+            background: var(--split-handle-bg);
         }
         .app-ui-tree-component {
             padding-top: 10px;
@@ -51,7 +42,7 @@
         svg {
             path, rect, circle, ellipse, line, polyline, polygon {
                 &[fill="black"] {
-                    fill: #363636;
+                    fill: currentColor;
                 }
             }
         }
