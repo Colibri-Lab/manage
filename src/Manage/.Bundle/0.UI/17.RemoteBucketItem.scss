@@ -1,0 +1,86 @@
+.app-modules-manage-ui-remotebucketitem {
+    flex-wrap: nowrap;
+    align-items: center;
+    position: relative;
+    gap: 10px;
+    width: 100%;
+    padding: 8px 10px;
+    box-sizing: border-box;
+
+    [data-object-name="icon"] {
+        flex: 0 0 auto;
+        width: 20px;
+        height: 20px;
+        color: var(--color-text-secondary);
+    }
+
+    [data-object-name="info"] {
+        flex: 1 1 0;
+        width: auto;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: 2px;
+        min-width: 0;
+    }
+
+    [data-object-name="title"] {
+        display: block;
+        max-width: 100%;
+        min-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        font-weight: var(--font-weight-bold);
+        color: var(--color-text);
+    }
+
+    [data-object-name="desc"] {
+        font-size: var(--font-size-xs);
+        color: var(--color-text-muted);
+        overflow-wrap: anywhere;
+    }
+
+    [data-object-name="access"] {
+        flex: 0 0 auto;
+        align-self: flex-start;
+        padding: 1px 6px;
+        border-radius: 10px;
+        font-size: var(--font-size-xs);
+        white-space: nowrap;
+        color: var(--color-text-secondary);
+        background: color-mix(in srgb, var(--color-text-secondary) 12%, transparent);
+        &.-public {
+            color: var(--color-success);
+            background: var(--color-success-soft);
+        }
+    }
+
+    [data-object-name="actions"] {
+        position: absolute;
+        z-index: 2;
+        top: 50%;
+        right: 6px;
+        transform: translateY(-50%);
+        width: auto;
+        flex-wrap: nowrap;
+        padding: 2px;
+        border-radius: 6px;
+        background: var(--color-surface, #fff);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.15s;
+
+        .app-component-button {
+            width: 28px;
+            height: 28px;
+            padding: 0;
+            justify-content: center;
+        }
+    }
+
+    &:hover [data-object-name="actions"] {
+        opacity: 1;
+        pointer-events: auto;
+    }
+}

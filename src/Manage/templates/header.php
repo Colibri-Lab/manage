@@ -9,9 +9,8 @@ if (App::$domainKey === 'manage') {
 <link rel="stylesheet" href="/res/codemirror/lib/codemirror.css" type="text/css" />
 <link rel="stylesheet" href="/res/codemirror/theme/colibri.css" type="text/css" />
 
-<link
-	href="https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@100;200;300;400;500;600;700;800;900;1000&display=swap"
-	rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@100..900&family=Noto+Sans+Display:ital,wght@0,100..900;1,100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Roboto+Flex:opsz,wght,XOPQ,XTRA,YOPQ,YTDE,YTFI,YTLC,YTUC@8..144,100..1000,96,468,79,-203,738,514,712&display=swap" rel="stylesheet">
+
 <?php
 }
 ?>

@@ -121,7 +121,7 @@ App.Modules.Manage.UI.TinyMCETextAreaEditor = class extends Colibri.UI.Editor {
         let tools = [];
         tools.push({
             name: "add-snippet",
-            text: "#{manage-components-tinymce-add-snippet}",
+            text: "#{manage-components-tinymceeditor-add-snippet}",
             onAction: (e) => {
                 const editor = tinymce.activeEditor;
 
@@ -169,7 +169,7 @@ App.Modules.Manage.UI.TinyMCETextAreaEditor = class extends Colibri.UI.Editor {
                     });
 
                     const form = new App.Modules.Manage.Windows.FormWindow('snippet-list-window', document.body);
-                    form.Show('#{manage-components-tinymce-snippets}', 500, {
+                    form.Show('#{manage-components-tinymceeditor-snippets}', 500, {
                         name: 'snippet',
                         fields: {
                             snippet: {
@@ -182,7 +182,7 @@ App.Modules.Manage.UI.TinyMCETextAreaEditor = class extends Colibri.UI.Editor {
                         const fields = snippet?.fields ?? null;
                         if (fields && Object.countKeys(fields) > 0) {
                             const form = new App.Modules.Manage.Windows.FormWindow('snippet-form-window', document.body);
-                            form.Show('#{manage-components-tinymce-newrow} «' + snippet.text + '»', 800, {
+                            form.Show('#{manage-components-tinymceeditor-newrow} «' + snippet.text + '»', 800, {
                                 name: 'snippet',
                                 fields: snippet.fields
                             }, {}, '', {}, (data) => {
@@ -217,7 +217,7 @@ App.Modules.Manage.UI.TinyMCETextAreaEditor = class extends Colibri.UI.Editor {
 
         tools.push({
             name: "edit-snippet",
-            text: "#{manage-components-tinymce-edit-snippet}",
+            text: "#{manage-components-tinymceeditor-edit-snippet}",
             onAction: (e) => {
                 const editor = tinymce.activeEditor;
                 const dom = editor.dom;
@@ -269,7 +269,7 @@ App.Modules.Manage.UI.TinyMCETextAreaEditor = class extends Colibri.UI.Editor {
                                 }
                             });
                             const form = new App.Modules.Manage.Windows.FormWindow('snippet-form-window', document.body);
-                            form.Show('#{manage-components-tinymce-updaterow} «' + snippet.text + '»', 800, {
+                            form.Show('#{manage-components-tinymceeditor-updaterow} «' + snippet.text + '»', 800, {
                                 name: 'snippet',
                                 fields: snippet.fields
                             }, c ?? {}, '', {}, (data) => {
@@ -304,7 +304,7 @@ App.Modules.Manage.UI.TinyMCETextAreaEditor = class extends Colibri.UI.Editor {
                             fields = snippet.fields;
                             if (fields.length > 0) {
                                 editor.windowManager.open({
-                                    title: '#{manage-components-tinymce-params} ' + snippet.text,
+                                    title: '#{manage-components-tinymceeditor-params} ' + snippet.text,
                                     data: {},
                                     body: fields,
                                     minWidth: editor.getParam("code_dialog_width", 600),
@@ -337,7 +337,7 @@ App.Modules.Manage.UI.TinyMCETextAreaEditor = class extends Colibri.UI.Editor {
             tools.push({
                 type: 'menubutton',
                 name: "translate",
-                text: "#{manage-components-tinymce-translate}",
+                text: "#{manage-components-tinymceeditor-translate}",
                 fetch: (callback) => {
                     console.log(langs);
                     callback(Object.values(Object.map(langs, (key, v) => ({

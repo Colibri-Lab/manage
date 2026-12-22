@@ -4,7 +4,12 @@
     <Split name="split" shown="true" hasHandle="true">
         <Pane name="buckets-pane" shown="true">
             <H2 name="ttl" shown="true">#{manage-filemanager-remote-buckets}</H2>
-            <Tools.BucketsTree name="buckets" shown="true" binding="app.manage.remotebuckets" hasContextMenu="true" hasTreeContextMenu="true" />
+            <RemoteBucketList name="buckets" shown="true" idField="token" rendererComponent="App.Modules.Manage.UI.RemoteBucketItem" binding="app.manage.remotebuckets">
+                <List.Group name="items" shown="true" label="" />
+            </RemoteBucketList>
+            <FlexBox name="buckets-buttons" shown="true">
+                <SuccessButton name="add-bucket" shown="true" icon="Colibri.UI.ContextMenuAddIcon">#{manage-contextmenu-createbucket}</SuccessButton>
+            </FlexBox>
         </Pane>
         <Pane name="data-pane" shown="true">
             <H2 name="ttl" shown="true">#{manage-filemanager-remote-files}</H2>
@@ -14,17 +19,25 @@
             <RemoteFilesGrid name="files" shown="true" enabled="false" hasContextMenu="true" selectionMode="fullrow" showCheckboxes="true" binding="app.manage.remotefiles" emptyMessage="#{manage-filemanager-remote-filesempty}">
                 <component-header>
                     <component-columns>
-                        <Grid.Column name="id" shown="true" value="#" width="5%" resizable="true" />
-                        <Grid.Column name="datecreated" shown="true" value="#{manage-filemanager-remote-created}" width="10%" resizable="true" viewer="Colibri.UI.DateTimeViewer" />
-                        <Grid.Column name="guid" shown="true" value="#{manage-filemanager-remote-key}" width="20%" resizable="true"/>
-                        <Grid.Column name="icon" shown="true" value="" width="50" resizable="false">
+                        <Grid.Column name="icon" shown="true" value="" width="64" resizable="false">
                             <json-tag>
                                 {
                                     params: {
                                         render: (cell, row) => {
+                                            const file = row.value;
+                                            const ext = (file.ext || file.name.pathinfo().ext || '').toLowerCase();
+                                            if(Colibri.Common.MimeType.isImage(ext)) {
+                                                const thumb = new Colibri.UI.Img('thumb', cell.valueContainer);
+                                                thumb.shown = true;
+                                                thumb.alt = file.name;
+                                                thumb.AddClass('app-manage-remotefilemanager-remotefilesgrid-thumb');
+                                                thumb.container.attr('loading', 'lazy');
+                                                thumb.source = '/modules/manage/files/by-guid.stream?' + new URLSearchParams({bucket: file.bucket, guid: file.guid, type: ext}).toString();
+                                                return;
+                                            }
                                             const icon = new Colibri.UI.Icon('icon', cell.valueContainer);
                                             icon.shown = true;
-                                            icon.value = Colibri.UI.Files[row.value.name.pathinfo().ext] ?? Colibri.UI.Files['unknown'];
+                                            icon.value = Colibri.UI.Files[ext] ?? Colibri.UI.Files['unknown'];
                                             icon.width = 30;
                                             icon.height = 30;
                                             icon.AddClass('app-manage-remotefilemanager-remotefilesgrid-icon');
@@ -33,11 +46,43 @@
                                 }
                             </json-tag>
                         </Grid.Column>
-                        <Grid.Column name="name" shown="true" value="#{manage-filemanager-remote-file}" width="25%" resizable="true" />
-                        <Grid.Column name="ext" shown="true" value="#{manage-filemanager-remote-type}" width="10%" resizable="true"/>
-                        <Grid.Column name="size" shown="true" value="#{manage-filemanager-remote-size}" width="10%" resizable="true" viewer="Colibri.UI.FileSizeViewer" />
-                        <Grid.Column name="md5" shown="true" value="#{manage-filemanager-remote-hash}" width="10%" resizable="true" />
-                        <Grid.Column name="path" shown="true" value="#{manage-filemanager-remote-path}" width="10%" resizable="false" />
+                        <Grid.Column name="name" shown="true" value="#{manage-filemanager-remote-file}" width="34%" resizable="true">
+                            <json-tag>
+                                {
+                                    params: {
+                                        render: (cell, row) => {
+                                            const box = new Colibri.UI.FlexBox('file', cell.valueContainer);
+                                            box.shown = true;
+                                            box.AddClass('app-manage-remotefilemanager-remotefilesgrid-file');
+                                            const name = new Colibri.UI.TextSpan('name', box);
+                                            name.shown = true;
+                                            name.value = String(row.value.name || '').encodeHTML();
+                                            name.toolTip = row.value.name;
+                                            const guid = new Colibri.UI.TextSpan('guid', box);
+                                            guid.shown = true;
+                                            guid.value = row.value.guid;
+                                            guid.copy = true;
+                                        }
+                                    }
+                                }
+                            </json-tag>
+                        </Grid.Column>
+                        <Grid.Column name="ext" shown="true" value="#{manage-filemanager-remote-type}" width="12%" resizable="true">
+                            <json-tag>
+                                {
+                                    params: {
+                                        render: (cell, row) => {
+                                            const badge = new Colibri.UI.TextSpan('ext', cell.valueContainer);
+                                            badge.shown = true;
+                                            badge.value = String(row.value.ext || '').encodeHTML();
+                                            badge.AddClass('app-manage-remotefilemanager-remotefilesgrid-ext');
+                                        }
+                                    }
+                                }
+                            </json-tag>
+                        </Grid.Column>
+                        <Grid.Column name="size" shown="true" value="#{manage-filemanager-remote-size}" width="16%" resizable="true" viewer="Colibri.UI.FileSizeViewer" />
+                        <Grid.Column name="datecreated" shown="true" value="#{manage-filemanager-remote-created}" width="38%" resizable="false" viewer="Colibri.UI.DateTimeViewer" />
                     </component-columns>
                 </component-header>
             </RemoteFilesGrid>

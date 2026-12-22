@@ -7,7 +7,15 @@
             &.app-component-shown {
                 display: grid;
             }
-            grid-template-rows: 40px calc(100% - 40px);
+            grid-template-rows: 40px minmax(0, 1fr) 50px;
+            padding-right: 10px;
+            [data-object-name="buckets-buttons"] {
+                align-items: center;
+                .app-component-button {
+                    padding: 0px 20px;
+                    height: 30px;
+                }
+            }
         }
         [data-object-name="data-pane"] {
             &.app-component-shown {
@@ -34,9 +42,56 @@
             width: var(--split-handle-size);
             background: var(--split-handle-bg);
         }
-        .app-ui-tree-component {
-            padding-top: 10px;
+    }
+    [data-object-name="files"] {
+        .app-ui-row-cell {
+            vertical-align: middle;
         }
+        td[data-object-name$="-size"],
+        td[data-object-name$="-datecreated"] {
+            white-space: nowrap;
+        }
+    }
+    .app-manage-remotefilemanager-remotefilesgrid-thumb {
+        display: block;
+        width: 44px;
+        height: 44px;
+        object-fit: cover;
+        border-radius: 6px;
+        border: var(--border-width, 1px) solid var(--color-border);
+        background: var(--color-surface-sunken, var(--split-handle-bg));
+    }
+    .app-manage-remotefilemanager-remotefilesgrid-file {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: 2px;
+        min-width: 0;
+        [data-object-name="name"] {
+            display: block;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        [data-object-name="guid"] {
+            display: block;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 11px;
+            color: var(--color-text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    }
+    .app-manage-remotefilemanager-remotefilesgrid-ext {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 10px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: var(--color-accent);
+        background: var(--color-accent-soft);
     }
     .app-manage-remotefilemanager-remotefilesgrid-icon {
         svg {

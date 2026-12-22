@@ -26,8 +26,10 @@ App.Modules.Manage.UI.RemoteFileManager = class extends Colibri.UI.Component {
         this._uploadFiles = this.Children('split/data-pane/buttons-pane/upload-file');
         this._deleteFile = this.Children('split/data-pane/buttons-pane/delete-file');
 
-        this._buckets.AddHandler('ContextMenuIconClicked', (event, args) => this.__renderBucketsContextMenu(event, args))
-        this._buckets.AddHandler('ContextMenuItemClicked', this.__clickOnBucketsContextMenu, false, this);        
+        this._addBucket = this.Children('split/buckets-pane/buckets-buttons/add-bucket');
+
+        this._buckets.AddHandler('BucketDeleteClicked', this.__bucketDeleteClicked, false, this);
+        this._addBucket.AddHandler('Clicked', this.__addBucketClicked, false, this);
 
         this._buckets.AddHandler('SelectionChanged', this.__bucketsSelectionChanged, false, this);
 
@@ -78,8 +80,8 @@ App.Modules.Manage.UI.RemoteFileManager = class extends Colibri.UI.Component {
             this._files.ClearAllRows(); 
             return;           
         }
-        this._files.bucket = selected.tag;
-        this._loadDataPage(selected?.tag, this._searchInput.value, 1);
+        this._files.bucket = selected.value;
+        this._loadDataPage(selected?.value, this._searchInput.value, 1);
     }
 
     /**
@@ -110,7 +112,7 @@ App.Modules.Manage.UI.RemoteFileManager = class extends Colibri.UI.Component {
      */ 
     __dataScrolledToBottom(event, args) {
         const selected = this._buckets.selected;
-        this._loadDataPage(selected?.tag, this._searchInput.value, this._filesCurrentPage + 1);
+        this._loadDataPage(selected?.value, this._searchInput.value, this._filesCurrentPage + 1);
     }
 
     /**
@@ -147,7 +149,7 @@ App.Modules.Manage.UI.RemoteFileManager = class extends Colibri.UI.Component {
      */  
     __deleteDataButtonClicked(event, args) {
         const selection = this._buckets.selected;
-        const bucket = selection?.tag;
+        const bucket = selection?.value;
         if(!bucket) {
             return;
         }
@@ -187,7 +189,7 @@ App.Modules.Manage.UI.RemoteFileManager = class extends Colibri.UI.Component {
         if(!selected) {
             return;
         }
-        const bucket = selected.tag;
+        const bucket = selected.value;
         if(!bucket) {
             return ;
         }
@@ -215,7 +217,7 @@ App.Modules.Manage.UI.RemoteFileManager = class extends Colibri.UI.Component {
         if(!selected) {
             return;
         }
-        const bucket = selected.tag;
+        const bucket = selected.value;
         if(!bucket) {
             return ;
         }
@@ -277,25 +279,24 @@ App.Modules.Manage.UI.RemoteFileManager = class extends Colibri.UI.Component {
      * @private
      * @param {Colibri.Events.Event} event event object
      * @param {*} args event arguments
-     */  
-    __renderBucketsContextMenu(event, args) {
-        
-        let contextmenu = [];
-        
-        const itemData = args.item?.value;
-        if(!itemData) {
-            contextmenu.push({name: 'new-bucket', title: '#{manage-contextmenu-createbucket}', icon: Colibri.UI.ContextMenuAddIcon});
-
-            this._buckets.contextmenu = contextmenu;
-            this._buckets.ShowContextMenu(args.isContextMenuEvent ? 'right bottom' : 'left top', '', args.isContextMenuEvent ? {left: args.domEvent.clientX, top: args.domEvent.clientY} : null);
-
-        }
-        else {
-            contextmenu.push({name: 'remove-bucket', title: '#{manage-contextmenu-deletebucket}', icon: Colibri.UI.ContextMenuRemoveIcon});
-
-            args.item.contextmenu = contextmenu;
-            args.item.ShowContextMenu(args.isContextMenuEvent ? [Colibri.UI.ContextMenu.LB, Colibri.UI.ContextMenu.LT] : [Colibri.UI.ContextMenu.RB, Colibri.UI.ContextMenu.RT], '', args.isContextMenuEvent ? {left: args.domEvent.clientX, top: args.domEvent.clientY} : null);
-        }
+     */
+    __addBucketClicked(event, args) {
+        App.Prompt.Show('#{manage-remotefiles-messages-createbucket}', {
+            name: {
+                type: 'varchar',
+                component: 'Text',
+                default: '',
+                desc: '#{manage-remotefiles-messages-createbucket-desc}',
+                params: {
+                    validate: [{
+                        message: '#{manage-remotefiles-messages-createbucket-validate1}',
+                        method: '(field, validator) => !!field.value'
+                    }]
+                }
+            }
+        }, '#{manage-remotefiles-messages-createbucket-button}').then((data) => {
+            Manage.CreateBucket(data.name);
+        }).catch(e => console.log(e));
     }
 
     /**
@@ -303,45 +304,19 @@ App.Modules.Manage.UI.RemoteFileManager = class extends Colibri.UI.Component {
      * @private
      * @param {Colibri.Events.Event} event event object
      * @param {*} args event arguments
-     */  
-    __clickOnBucketsContextMenu(event, args) {
-
-        const item = args?.item;
-        const menuData = args.menuData;
-        if(!menuData) {
-            return false;
+     */
+    __bucketDeleteClicked(event, args) {
+        const bucket = args?.bucket;
+        if(!bucket) {
+            return;
         }
-        
-        if(menuData.name == 'new-bucket') {
-            App.Prompt.Show('#{manage-remotefiles-messages-createbucket}', {
-                name: {
-                    type: 'varchar',
-                    component: 'Text',
-                    default: item?.value?.name ?? '',
-                    desc: '#{manage-remotefiles-messages-createbucket-desc}',
-                    note: 'Введите название корзины',
-                    params: {
-                        validate: [{
-                            message: '#{manage-remotefiles-messages-createbucket-validate1}',
-                            method: '(field, validator) => !!field.value'
-                        }]
-                    }
-                }
-            }, '#{manage-remotefiles-messages-createbucket-button}').then((data) => {
-                Manage.CreateBucket(data.name);
-            }).catch(e => console.log(e));
-        }
-        else if(menuData.name == 'remove-bucket') {
-            App.Confirm.Show(
-                '#{manage-remotefiles-messages-deletebucket}', 
-                '#{manage-remotefiles-messages-deletebucket-message}', 
-                '#{manage-remotefiles-messages-deletebucket-delete}'
-            ).then(() => {
-                Manage.RemoveBucket(item.tag);
-                this._buckets.selected = null;
-            });
-        }
-
+        App.Confirm.Show(
+            '#{manage-remotefiles-messages-deletebucket}', 
+            '#{manage-remotefiles-messages-deletebucket-message}', 
+            '#{manage-remotefiles-messages-deletebucket-delete}'
+        ).then(() => {
+            Manage.RemoveBucket(bucket);
+        }).catch(() => {});
     }
 
     /**
@@ -415,8 +390,12 @@ App.Modules.Manage.UI.RemoteFileManager = class extends Colibri.UI.Component {
         return files;
     }
 
+    /**
+     * Clears the selected bucket
+     * @public
+     */
     ClearSelection() {
-        this._buckets.selected = null;
+        this._buckets.ClearSelection(true);
         // this._files.UncheckAllRows();
         // this._files.UncheckAllRows();
     }

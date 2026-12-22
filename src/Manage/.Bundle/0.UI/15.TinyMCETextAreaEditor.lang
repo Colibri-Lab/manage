@@ -1,7 +1,98 @@
-manage-components-tinymce-add-snippet: {}
-manage-components-tinymce-snippets: {}
-manage-components-tinymce-newrow: {}
-manage-components-tinymce-edit-snippet: {}
-manage-components-tinymce-updaterow: {}
-manage-components-tinymce-params: {}
-manage-components-tinymce-translate: {}
+manage-components-tinymceeditor-add-snippet:
+  ru: Вставить снипет
+  en: Insert a snippet
+  hy: Տեղադրեք հատված
+  it: Inserisci snippet
+  es: Insertar fragmento
+  kk: Сниппет қосу
+  uz: Snippet qo'shish
+  cz: Vložit úryvek
+  de: Snippet einfügen
+  tr: Parça ekle
+  zh: 插入片段
+  fa: درج قطعه
+manage-components-tinymceeditor-snippets:
+  ru: Список снипетов
+  en: Snippets list
+  it: Elenco degli snippet
+  hy: Սնիպետների ցուցակ
+  es: Lista de fragmentos
+  kk: Сниппеттер тізімі
+  uz: Snippetlar ro'yxati
+  cz: Seznam úryvků
+  de: Snippet-Liste
+  tr: Parça listesi
+  zh: 片段列表
+  fa: فهرست قطعه‌ها
+manage-components-tinymceeditor-newrow:
+  ru: Данные снипета
+  en: Snippet Data
+  hy: Սնիպետի տվյալներ
+  it: Dati snippet
+  es: Datos del fragmento
+  kk: Сниппет деректері
+  uz: Snippet ma'lumotlari
+  cz: Data úryvku
+  de: Snippet-Daten
+  tr: Parçacık Verileri
+  zh: 片段数据
+  fa: داده‌های قطعه
+manage-components-tinymceeditor-edit-snippet:
+  ru: Редактировать снипет
+  en: Edit snippet
+  hy: Խմբագրել հատվածը
+  it: Modifica snippet
+  es: Editar fragmento
+  kk: Сниппетті өңдеу
+  uz: Snippetni tahrirlash
+  cz: Upravit úryvek
+  de: Snippet bearbeiten
+  tr: Parçayı düzenle
+  zh: 编辑片段
+  fa: ویرایش قطعه
+manage-components-tinymceeditor-updaterow:
+  ru: Параметры
+  en: Parameters
+  hy: Ընտրանքներ
+  it: Parametri
+  es: Parámetros
+  kk: Параметрлер
+  uz: Parametrlar
+  cz: Parametry
+  de: Parameter
+  tr: Parametreler
+  zh: 参数
+  fa: پارامترها
+manage-components-tinymceeditor-params:
+  ru: Параметры
+  en: Parameters of
+  hy: Ընտրանքներ
+  it: Parametri
+  es: Parámetros
+  kk: Параметрлер
+  uz: Parametrlar
+  cz: Parametry
+  de: Parameter von
+  tr: Parametreleri
+  zh: 参数
+  fa: پارامترها
+manage-components-tinymceeditor-translate:
+  ru: Перевести
+  en: Translate
+  hy: Թարգմանել
+  it: Tradurre
+  es: Traducir
+  kk: Аударма
+  uz: Tarjima
+  cz: Přeložit
+  de: Übersetzen
+  tr: Çeviri
+  zh: 翻译
+  fa: ترجمه
+manage-components-tinymceeditoreditor-add-snippet: {}
+manage-components-tinymceeditoreditor-snippets: {}
+manage-components-tinymceeditoreditor-newrow: {}
+manage-components-tinymceeditoreditor-edit-snippet: {}
+manage-components-tinymceeditoreditor-updaterow: {}
+manage-components-tinymceeditoreditor-params: {}
+manage-components-tinymceeditoreditor-translate: {}
