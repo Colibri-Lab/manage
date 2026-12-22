@@ -1,0 +1,39 @@
+manage-ui-remotebucketitem-delete:
+  ru: Удалить корзину
+  en: Delete bucket
+  hy: Հեռացնել զամբյուղը
+  it: Elimina cestino
+  es: Eliminar cubo
+  kk: Шелекті жою
+  uz: Savatni o‘chirish
+  cz: Smazat koš
+  de: Eimer löschen
+  tr: Kovayı sil
+  zh: 删除存储桶
+  fa: حذف سطل
+manage-ui-remotebucketitem-access-public:
+  ru: Публичная
+  en: Public
+  hy: Հանրային
+  it: Pubblico
+  es: Público
+  kk: Ашық
+  uz: Ochiq
+  cz: Veřejný
+  de: Öffentlich
+  tr: Herkese açık
+  zh: 公开
+  fa: عمومی
+manage-ui-remotebucketitem-access-private:
+  ru: Закрытая
+  en: Private
+  hy: Փակ
+  it: Privato
+  es: Privado
+  kk: Жабық
+  uz: Yopiq
+  cz: Soukromý
+  de: Privat
+  tr: Özel
+  zh: 私有
+  fa: خصوصی

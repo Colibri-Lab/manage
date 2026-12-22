@@ -44,6 +44,16 @@
         }
     }
 
+    .app-manage-filemanager-filesgrid-thumb {
+        display: block;
+        width: 44px;
+        height: 44px;
+        object-fit: cover;
+        border-radius: 6px;
+        border: 1px solid var(--split-handle-bg);
+        background: var(--split-handle-bg);
+    }
+
     .app-manage-filemanager-filesgrid-icon {
         svg {
             path, rect, circle, ellipse, line, polyline, polygon {

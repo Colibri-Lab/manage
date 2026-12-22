@@ -1,0 +1,15 @@
+.app-modules-manage-ui-remotebucketlist {
+    overflow: auto;
+    padding-top: 6px;
+
+    .app-component-list-group {
+        [data-object-name="span"] {
+            display: none;
+        }
+    }
+
+    .app-component-list-item {
+        border-radius: 8px;
+        margin-bottom: 2px;
+    }
+}

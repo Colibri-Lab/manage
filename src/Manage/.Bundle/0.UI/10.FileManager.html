@@ -14,11 +14,21 @@
             <FilesGrid name="files" shown="true" enabled="false" hasContextMenu="true" selectionMode="fullrow" showCheckboxes="true" emptyMessage="#{manage-filemanager-filesempty}">
                 <component-header>
                     <component-columns>
-                        <Grid.Column name="icon" shown="true" value="" width="50" resizable="false">
+                        <Grid.Column name="icon" shown="true" value="" width="64" resizable="false">
                             <json-tag>
                                 {
                                     params: {
                                         render: (cell, row) => {
+                                            const ext = row.value.name.pathinfo().ext || '';
+                                            if(Colibri.Common.MimeType.isImage(ext)) {
+                                                const thumb = new Colibri.UI.Img('thumb', cell.valueContainer);
+                                                thumb.shown = true;
+                                                thumb.alt = row.value.name;
+                                                thumb.AddClass('app-manage-filemanager-filesgrid-thumb');
+                                                thumb.container.attr('loading', 'lazy');
+                                                thumb.source = row.value.path + '?v=' + encodeURIComponent(row.value.modified || '');
+                                                return;
+                                            }
                                             const icon = new Colibri.UI.Icon('icon', cell.valueContainer);
                                             icon.shown = true;
                                             icon.value = Colibri.UI.Files[row.value.name.pathinfo().ext] ?? Colibri.UI.Files['unknown'];
