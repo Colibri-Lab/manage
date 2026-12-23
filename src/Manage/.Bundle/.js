@@ -574,6 +574,37 @@ App.Modules.Manage = class extends Colibri.Modules.Module {
     }
 
     /**
+     * Get the image view window instance
+     * @type {Colibri.UI.ImageViewWindow}
+     */
+    get ImageViewWindow() {
+        if(this._imageViewWindow) {
+            return this._imageViewWindow;
+        }
+
+        this._imageViewWindow = new Colibri.UI.ImageViewWindow('image-view-window', document.body, '');
+        if(!this._imageViewWindow.isConnected) {
+            this._imageViewWindow.ConnectTo(document.body);
+        }
+
+        return this._imageViewWindow;
+    }
+
+    /**
+     * Opens an image in the image view window
+     * @param {string} source image url
+     * @param {string} title image title
+     * @public
+     */
+    ShowImage(source, title = '') {
+        const imageWindow = this.ImageViewWindow;
+        imageWindow.title = String(title || '').encodeHTML();
+        imageWindow.alternativeText = title || '';
+        imageWindow.source = source;
+        imageWindow.Show();
+    }
+
+    /**
      * Get the filter window instance
      * @type {App.Modules.Manage.Windows.FilterWindow}
      */

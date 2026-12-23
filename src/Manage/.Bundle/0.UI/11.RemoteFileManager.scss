@@ -53,6 +53,7 @@
         }
     }
     .app-manage-remotefilemanager-remotefilesgrid-thumb {
+        cursor: pointer;
         display: block;
         width: 44px;
         height: 44px;
@@ -94,6 +95,7 @@
         background: var(--color-accent-soft);
     }
     .app-manage-remotefilemanager-remotefilesgrid-icon {
+        cursor: pointer;
         svg {
             path, rect, circle, ellipse, line, polyline, polygon {
                 &[fill="black"] {

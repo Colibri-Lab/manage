@@ -38,6 +38,7 @@ App.Modules.Manage.UI.RemoteFileManager = class extends Colibri.UI.Component {
         this._files.AddHandler('CheckChanged', this.__checkChangedOnData, false, this);
         this._files.AddHandler('ContextMenuIconClicked', this.__renderDataContextMenu, false, this);
         this._files.AddHandler('ContextMenuItemClicked', this.__clickOnDataContextMenu, false, this);        
+        this._files.AddHandler('CellClicked', this.__filesCellClicked, false, this);
 
         this._deleteFile.AddHandler('Clicked', this.__deleteDataButtonClicked, false, this);
         this._uploadFiles.AddHandler('Changed', this.__addDataButtonClicked, false, this);
@@ -271,6 +272,32 @@ App.Modules.Manage.UI.RemoteFileManager = class extends Colibri.UI.Component {
         }
         else if(menuData.name == 'download-file') {
             Manage.OpenFileByGuid(item.value.guid, item.value.bucket, item.value.ext);  
+        }
+    }
+
+    /**
+     * Opens an image or downloads a file when its preview cell is clicked
+     * @private
+     * @param {Colibri.Events.Event} event event object
+     * @param {*} args event arguments
+     */
+    __filesCellClicked(event, args) {
+        if(args?.field !== 'icon' || !args?.data?.guid) {
+            return;
+        }
+
+        const file = args.data;
+        const ext = (file.ext || String(file.name || '').pathinfo().ext || '').toLowerCase();
+        const source = '/modules/manage/files/by-guid.stream?' + new URLSearchParams({bucket: file.bucket, guid: file.guid, type: ext}).toString();
+        if(Colibri.Common.MimeType.isImage(ext)) {
+            Manage.ShowImage(source, file.name);
+        }
+        else {
+            let filename = String(file.name || file.guid);
+            if(ext && !filename.toLowerCase().endsWith('.' + ext)) {
+                filename += '.' + ext;
+            }
+            DownloadFileByPath(source, filename);
         }
     }
 

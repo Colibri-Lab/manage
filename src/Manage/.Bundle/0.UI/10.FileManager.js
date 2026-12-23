@@ -38,6 +38,7 @@ App.Modules.Manage.UI.FileManager = class extends Colibri.UI.Component {
         this._files.AddHandler('ContextMenuIconClicked', this.__renderFilesContextMenu, false, this);
         this._files.AddHandler('ContextMenuItemClicked', this.__clickOnFilesContextMenu, false, this);        
         this._files.AddHandler('DoubleClicked', this.__filesDoubleClicked, false, this);
+        this._files.AddHandler('CellClicked', this.__filesCellClicked, false, this);
 
         this._uploadFile.AddHandler('Changed', this.__addDataButtonClicked, false, this);
         this._editFile.AddHandler('Clicked', this.__editDataButtonClicked, false, this);
@@ -466,6 +467,27 @@ App.Modules.Manage.UI.FileManager = class extends Colibri.UI.Component {
             }
         }).catch(e => console.log(e));
 
+    }
+
+    /**
+     * Opens an image or downloads a file when its preview cell is clicked
+     * @private
+     * @param {Colibri.Events.Event} event event object
+     * @param {*} args event arguments
+     */
+    __filesCellClicked(event, args) {
+        if(args?.field !== 'icon' || !args?.data?.path) {
+            return;
+        }
+
+        const file = args.data;
+        const ext = (file.name.pathinfo().ext || '').toLowerCase();
+        if(Colibri.Common.MimeType.isImage(ext)) {
+            Manage.ShowImage(file.path + '?v=' + encodeURIComponent(file.modified || ''), file.name);
+        }
+        else {
+            DownloadFileByPath(file.path, file.name);
+        }
     }
 
     /**
